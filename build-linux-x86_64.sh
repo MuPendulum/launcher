@@ -2,13 +2,8 @@
 
 set -e
 
-echo Launcher sha256sum
-sha256sum build/libs/RuneLite.jar
-
-pushd native
-cmake -B build-x64 .
-cmake --build build-x64 --config Release
-popd
+readonly RUNELITE_LAUNCHER_TAG="2.8.1"
+readonly RUNELITE_LAUNCHER_SHA256="1c76895806c0c9cce9b114bc40098347989a4aeaca6bd5668d68c2501f8fd8b7"
 
 umask 022
 
@@ -17,15 +12,27 @@ source util.sh
 rm -rf build/linux-x64
 mkdir -p build/linux-x64
 
+if [[ ! -f build/RuneLite.AppImage ]]; then
+    curl --fail --location --output build/RuneLite.AppImage \
+        "https://github.com/runelite/launcher/releases/download/${RUNELITE_LAUNCHER_TAG}/RuneLite.AppImage"
+fi
+
+echo "$RUNELITE_LAUNCHER_SHA256  build/RuneLite.AppImage" | sha256sum --check
+chmod +x build/RuneLite.AppImage
+
+rm -rf build/squashfs-root
+
+pushd build
+./RuneLite.AppImage --appimage-extract
+popd
+
 # Note: Host umask may have checked out this directory with g/o permissions blank
 chmod -R u=rwX,go=rX appimage
-# ...ditto for the build process
-chmod 644 build/libs/RuneLite.jar
 
-cp native/build-x64/src/RuneLite build/linux-x64/
-cp build/libs/RuneLite.jar build/linux-x64/
+cp build/squashfs-root/RuneLite build/linux-x64/
+cp build/squashfs-root/RuneLite.jar build/linux-x64/
 cp native/config.json build/linux-x64/config.json
-cp build/filtered-resources/runelite.desktop build/linux-x64/
+cp build/squashfs-root/runelite.desktop build/linux-x64/
 cp appimage/runelite.png build/linux-x64/
 mkdir -p build/linux-x64/usr/share/icons/hicolor/128x128/apps/
 cp appimage/runelite.png build/linux-x64/usr/share/icons/hicolor/128x128/apps/
