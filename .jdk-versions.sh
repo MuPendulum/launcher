@@ -19,9 +19,9 @@ MAC_AARCH64_RELEASE=jdk-17.0.21.1+2
 MAC_AARCH64_CHKSUM=398046289ca1acef2d3800d74c55a31f08b2fee32a17ee7c1c4e4ad7489f8311
 MAC_AARCH64_LINK=https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_mac_hotspot_17.0.21.1_2.tar.gz
 # linux x64
-LINUX_AMD64_RELEASE=jdk-17.0.21.1+2
-LINUX_AMD64_CHKSUM=5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009
-LINUX_AMD64_LINK=https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz
+LINUX_AMD64_RELEASE=jdk-21.0.13.1+2
+LINUX_AMD64_CHKSUM=18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0
+LINUX_AMD64_LINK=https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz
 # linux aarch64
 LINUX_AARCH64_RELEASE=jdk-17.0.21+9
 LINUX_AARCH64_CHKSUM=1114f09d6174f54270c3117410b5e4022b43ebc0b43b751af08b927c55ed7bb5
